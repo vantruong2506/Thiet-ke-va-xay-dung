@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Báo Cáo Thiết Kế Mạng Đa Chi Nhánh</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #020617; color: #f8fafc; overflow: hidden; }
+        .slide { display: none; height: 100vh; width: 100vw; padding: 4rem; flex-direction: column; justify-content: center; position: relative; }
+        .slide.active { display: flex; animation: fadeIn 0.5s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .accent-border { border-left: 6px solid #10b981; padding-left: 1.5rem; }
+        .nav-btn { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 0.5rem 1rem; border-radius: 0.5rem; cursor: pointer; transition: all 0.2s; }
+        .nav-btn:hover { background: rgba(16, 185, 129, 0.2); border-color: #10b981; }
+        .table-custom th { background: #1e293b; color: #10b981; padding: 0.75rem; text-align: left; border-bottom: 2px solid #10b981; }
+        .table-custom td { padding: 0.75rem; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .color-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 8px; }
+    </style>
+</head>
+<body>
+
+    <!-- Slide 1 -->
+    <div class="slide active">
+        <div class="max-w-4xl mx-auto text-center">
+            <h4 class="text-emerald-400 font-bold tracking-[0.3em] mb-4 uppercase">Đồ Án Cơ Sở Mạng Máy Tính</h4>
+            <h1 class="text-6xl font-extrabold mb-8">THIẾT KẾ VÀ XÂY DỰNG <br><span class="text-emerald-400">HỆ THỐNG MẠNG ĐA CHI NHÁNH</span></h1>
+            <p class="text-xl text-slate-400 mb-12">Cisco Multi-layer Switching, OSPF, VLAN & DHCP</p>
+            <div class="bg-slate-900/50 p-6 rounded-2xl border border-slate-800">
+                <p class="mb-2">Người thực hiện: <span class="text-white font-semibold">Nhóm [Tên nhóm] - Quách Văn Trường</span></p>
+                <p>Giảng viên hướng dẫn: <span class="text-emerald-400 font-semibold">Th.S Phạm Đằng Thương</span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="slide">
+        <h2 class="text-4xl font-bold mb-10 accent-border text-emerald-400">Danh Sách Nhóm Thực Hiện</h2>
+        <div class="grid grid-cols-2 gap-8 h-full">
+            <div class="bg-slate-900/40 p-8 rounded-2xl border border-slate-800">
+                <h3 class="text-2xl font-bold mb-6 border-b border-slate-700 pb-2">Giảng Viên</h3>
+                <p class="text-xl">Th.S Phạm Đằng Thương</p>
+            </div>
+            <div class="bg-slate-900/40 p-8 rounded-2xl border border-slate-800">
+                <h3 class="text-2xl font-bold mb-6 border-b border-slate-700 pb-2">Thành Viên Nhóm</h3>
+                <ul class="space-y-4 text-lg">
+                    <li class="text-emerald-400 font-bold">1. Quách Văn Trường (Đại diện)</li>
+                    <li>2. [Họ tên thành viên 2]</li>
+                    <li>3. [Họ tên thành viên 3]</li>
+                    <li>4. [Họ tên thành viên 4]</li>
+                    <li>5. [Họ tên thành viên 5]</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="slide">
+        <h2 class="text-4xl font-bold mb-10 accent-border">Khái Niệm Thiết Kế & Xây Dựng</h2>
+        <div class="grid grid-cols-2 gap-12 items-center">
+            <div class="space-y-6">
+                <div class="p-6 bg-slate-900/60 rounded-xl">
+                    <h3 class="text-emerald-400 font-bold text-xl mb-2">Thiết kế mạng là gì?</h3>
+                    <p class="text-slate-300">Là quá trình phân tích nhu cầu thực tế và khảo sát mặt bằng vật lý kết hợp cấu hình logic để tạo hạ tầng thông suốt.</p>
+                </div>
+                <div class="p-6 bg-slate-900/60 rounded-xl">
+                    <h3 class="text-emerald-400 font-bold text-xl mb-2">Xây dựng hệ thống</h3>
+                    <p class="text-slate-300">Lắp đặt thiết bị cứng (Router/Switch/AP) và thiết lập dịch vụ phần mềm (OSPF, VLAN, Security).</p>
+                </div>
+            </div>
+            <div class="text-center">
+                <i class="fas fa-network-wired text-[120px] text-slate-700"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 4 -->
+    <div class="slide">
+        <h2 class="text-4xl font-bold mb-10 accent-border">Quy Trình 4 Bước Chuẩn</h2>
+        <div class="grid grid-cols-4 gap-4">
+            <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl text-center">
+                <div class="w-12 h-12 bg-emerald-500 rounded-full flex items-center justify-center mx-auto mb-4 font-bold">1</div>
+                <h3 class="font-bold mb-2">Phân tích</h3>
+                <p class="text-sm text-slate-400">Xác định quy mô văn phòng và nhu cầu người dùng.</p>
+            </div>
+            <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl text-center">
+                <div class="w-12 h-12 bg-emerald-500 rounded-full flex items-center justify-center mx-auto mb-4 font-bold">2</div>
+                <h3 class="font-bold mb-2">Thiết kế</h3>
+                <p class="text-sm text-slate-400">Xây dựng sơ đồ vật lý & logic trên Packet Tracer.</p>
+            </div>
+            <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl text-center">
+                <div class="w-12 h-12 bg-emerald-500 rounded-full flex items-center justify-center mx-auto mb-4 font-bold">3</div>
+                <h3 class="font-bold mb-2">Triển khai</h3>
+                <p class="text-sm text-slate-400">Lắp đặt, đi cáp và cấu hình thiết bị Cisco IOS.</p>
+            </div>
+            <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl text-center">
+                <div class="w-12 h-12 bg-emerald-500 rounded-full flex items-center justify-center mx-auto mb-4 font-bold">4</div>
+                <h3 class="font-bold mb-2">Kiểm thử</h3>
+                <p class="text-sm text-slate-400">Ping kiểm tra, check DHCP và tối ưu hóa hệ thống.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 5 -->
+    <div class="slide">
+        <h2 class="text-4xl font-bold mb-10 accent-border text-emerald-400">Mục Tiêu Trọng Tâm</h2>
+        <div class="grid grid-cols-2 gap-8">
+            <div class="p-6 bg-slate-900/60 rounded-xl border-l-4 border-emerald-500">
+                <h3 class="font-bold text-xl mb-2">Kết nối liên vùng</h3>
+                <p class="text-slate-400">Xóa bỏ khoảng cách giữa Trụ sở (3 tầng) và Chi nhánh xa qua WAN.</p>
+            </div>
+            <div class="p-6 bg-slate-900/60 rounded-xl border-l-4 border-emerald-500">
+                <h3 class="font-bold text-xl mb-2">Quản lý tập trung</h3>
+                <p class="text-slate-400">Giám sát toàn bộ thiết bị qua các Switch Layer 3 mạnh mẽ.</p>
+            </div>
+            <div class="p-6 bg-slate-900/60 rounded-xl border-l-4 border-emerald-500">
+                <h3 class="font-bold text-xl mb-2">Tự động hóa</h3>
+                <p class="text-slate-400">Triển khai DHCP tự cấp IP, giảm thiểu sai sót cấu hình tay.</p>
+            </div>
+            <div class="p-6 bg-slate-900/60 rounded-xl border-l-4 border-emerald-500">
+                <h3 class="font-bold text-xl mb-2">Phân tách nghiệp vụ</h3>
+                <p class="text-slate-400">Tách biệt lưu lượng các tầng bằng VLAN để nâng cao bảo mật.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 6 -->
+    <div class="slide">
+        <h2 class="text-4xl font-bold mb-10 accent-border">Lợi Ích Vượt Trội</h2>
+        <div class="space-y-6 max-w-3xl">
+            <div class="flex items-center gap-6 p-4 bg-slate-900 rounded-lg">
+                <i class="fas fa-bolt text-3xl text-yellow-400"></i>
+                <div>
+                    <h3 class="font-bold">Hiệu năng Gigabit</h3>
+                    <p class="text-slate-400">Inter-VLAN routing trên Switch L3 cho tốc độ xử lý nhanh hơn Router thường.</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-6 p-4 bg-slate-900 rounded-lg">
+                <i class="fas fa-wifi text-3xl text-emerald-400"></i>
+                <div>
+                    <h3 class="font-bold">Tính linh hoạt</h3>
+                    <p class="text-slate-400">Nhân viên di chuyển giữa các tầng không bị gián đoạn kết nối không dây.</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-6 p-4 bg-slate-900 rounded-lg">
+                <i class="fas fa-tools text-3xl text-blue-400"></i>
+                <div>
+                    <h3 class="font-bold">Dễ dàng bảo trì</h3>
+                    <p class="text-slate-400">Cấu trúc phân lớp giúp xác định lỗi nhanh chóng, không ảnh hưởng toàn mạng.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 7 -->
+    <div class="slide">
+        <h2 class="text-4xl font-bold mb-10 accent-border text-emerald-400">Demo 1: Sơ Đồ Vật Lý</h2>
+        <div class="grid grid-cols-2 gap-8">
+            <div class="bg-slate-800 rounded-xl overflow-hidden flex items-center justify-center border-2 border-slate-700">
+                <span class="text-slate-500 italic">[Chèn Ảnh Mặt Bằng Vật Lý Ở Đây]</span>
+            </div>
+            <div class="space-y-4">
+                <h3 class="text-2xl font-bold">Phân bổ thiết bị:</h3>
+                <ul class="list-disc list-inside text-slate-300 space-y-2">
+                    <li>Access Point đặt tại trung tâm mỗi tầng.</li>
+                    <li>Router & Core Switch đặt tại phòng kỹ thuật tầng 1.</li>
+                    <li>Cáp mạng đi âm tường theo tiêu chuẩn.</li>
+                </ul>
+                <div class="p-4 bg-emerald-900/20 border border-emerald-800 rounded-lg">
+                    <p class="text-emerald-400 text-sm italic">Ghi chú: Vòng tròn xanh thể hiện vùng phủ sóng Wi-Fi tối ưu.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 8 -->
+    <div class="slide">
+        <h2 class="text-4xl font-bold mb-6 accent-border text-emerald-400">Chi Tiết Kỹ Thuật Cáp Kết Nối</h2>
+        <table class="table-custom w-full">
+            <thead>
+                <tr>
+                    <th>Đoạn kết nối</th>
+                    <th>Màu cáp</th>
+                    <th>Loại cáp</th>
+                    <th>Ghi chú kỹ thuật</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="font-bold">Internet - Router</td>
+                    <td><span class="color-dot bg-blue-500"></span>Xanh dương</td>
+                    <td>Cat6</td>
+                    <td>Nối từ Modem vào cổng WAN biên.</td>
+                </tr>
+                <tr>
+                    <td class="font-bold">Router - Multi Switch</td>
+                    <td><span class="color-dot bg-red-500"></span>Đỏ</td>
+                    <td>Cat6</td>
+                    <td>Đường Backbone. Màu đỏ cảnh báo không rút nhầm.</td>
+                </tr>
+                <tr>
+                    <td class="font-bold">Switch - AP Wifi</td>
+                    <td><span class="color-dot bg-yellow-400"></span>Vàng</td>
+                    <td>Cat6</td>
+                    <td>Dễ nhận diện để reboot khi Wifi bị treo.</td>
+                </tr>
+                <tr>
+                    <td class="font-bold">Switch - PC/Laptop</td>
+                    <td><span class="color-dot bg-blue-500"></span>Xanh dương</td>
+                    <td>Cat6</td>
+                    <td>Kết nối máy trạm, tốc độ 1Gbps ổn định.</td>
+                </tr>
+                <tr>
+                    <td class="font-bold">Multi Switch - Server</td>
+                    <td><span class="color-dot bg-orange-500"></span>Cam</td>
+                    <td>Cat6</td>
+                    <td>Đường truyền dữ liệu cao cho Server nội bộ.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Slide 9 -->
+    <div class="slide">
+        <h2 class="text-4xl font-bold mb-10 accent-border">Tài Chính & Dữ Liệu Vận Hành</h2>
+        <div class="grid grid-cols-2 gap-8">
+            <div class="p-8 bg-slate-900 border border-emerald-500/30 rounded-2xl">
+                <h3 class="text-2xl font-bold text-emerald-400 mb-6">Đầu Tư Ban Đầu (CAPEX)</h3>
+                <div class="text-4xl font-bold mb-4">~ 180.000.000 <span class="text-lg">VNĐ</span></div>
+                <p class="text-slate-400 text-sm">Bao gồm Router 4331, Switch L3 3560, AP Cisco và vật tư thi công.</p>
+            </div>
+            <div class="space-y-4">
+                <div class="p-4 bg-slate-900 rounded-xl">
+                    <p class="text-sm uppercase text-slate-500">Băng thông nội bộ</p>
+                    <p class="text-2xl font-bold">1 Gbps <span class="text-sm font-normal text-slate-400">(Full Duplex)</span></p>
+                </div>
+                <div class="p-4 bg-slate-900 rounded-xl">
+                    <p class="text-sm uppercase text-slate-500">Dữ liệu sử dụng</p>
+                    <p class="text-2xl font-bold">250GB - 500GB <span class="text-sm font-normal text-slate-400">/ngày</span></p>
+                </div>
+                <div class="p-4 bg-slate-900 rounded-xl border border-yellow-500/20">
+                    <p class="text-sm uppercase text-slate-500">Phí duy trì (OPEX)</p>
+                    <p class="text-2xl font-bold text-yellow-500">7.500.000 <span class="text-sm font-normal">VNĐ/tháng</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 10 -->
+    <div class="slide">
+        <h2 class="text-4xl font-bold mb-10 accent-border">Quy Trình Triển Khai Thực Tế</h2>
+        <div class="space-y-8">
+            <div class="flex gap-6">
+                <div class="bg-emerald-500 text-black px-4 py-2 rounded-lg font-bold h-fit">GĐ 1</div>
+                <div>
+                    <h3 class="text-xl font-bold">Thi công hạ tầng vật lý</h3>
+                    <p class="text-slate-400">Đi cáp Cat6 theo màu quy chuẩn, lắp đặt tủ Rack và Patch Panel tại các tầng.</p>
+                </div>
+            </div>
+            <div class="flex gap-6">
+                <div class="bg-emerald-500 text-black px-4 py-2 rounded-lg font-bold h-fit">GĐ 2</div>
+                <div>
+                    <h3 class="text-xl font-bold">Cấu hình Switch Layer 3</h3>
+                    <p class="text-slate-400">Cấu hình VLAN, Trunking và Interface VLAN làm Default Gateway cho toàn mạng LAN.</p>
+                </div>
+            </div>
+            <div class="flex gap-6">
+                <div class="bg-emerald-500 text-black px-4 py-2 rounded-lg font-bold h-fit">GĐ 3</div>
+                <div>
+                    <h3 class="text-xl font-bold">Thiết lập WAN & Routing</h3>
+                    <p class="text-slate-400">Cấu hình đường truyền Serial, giao thức OSPF và bảo mật Port-Security trên Router biên.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 11 -->
+    <div class="slide">
+        <h2 class="text-4xl font-bold mb-10 accent-border text-emerald-400">Demo 2: Sơ Đồ Logic</h2>
+        <div class="grid grid-cols-2 gap-8">
+            <div class="bg-slate-800 rounded-xl overflow-hidden flex items-center justify-center border-2 border-slate-700">
+                <span class="text-slate-500 italic">[Ảnh Chụp Cisco Packet Tracer]</span>
+            </div>
+            <div>
+                <h3 class="text-2xl font-bold mb-4">Mô phỏng hệ thống:</h3>
+                <ul class="space-y-4 text-slate-300">
+                    <li><i class="fas fa-check text-emerald-400 mr-2"></i>Router ISR4331 đóng vai trò biên.</li>
+                    <li><i class="fas fa-check text-emerald-400 mr-2"></i>Multilayer Switch 3560 trung tâm.</li>
+                    <li><i class="fas fa-check text-emerald-400 mr-2"></i>Kết nối WAN qua cáp Serial (đỏ).</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 12 -->
+    <div class="slide">
+        <h2 class="text-4xl font-bold mb-6 accent-border">Bảng Phân Hoạch IP (Planning)</h2>
+        <table class="table-custom w-full">
+            <thead>
+                <tr>
+                    <th>Khu vực</th>
+                    <th>VLAN</th>
+                    <th>Network ID</th>
+                    <th>Default Gateway</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Tầng 1</td><td>VLAN 10</td><td>192.168.10.0 /24</td><td>192.168.10.1</td></tr>
+                <tr><td>Tầng 2</td><td>VLAN 20</td><td>192.168.20.0 /24</td><td>192.168.20.1</td></tr>
+                <tr><td>Tầng 3</td><td>VLAN 30</td><td>192.168.30.0 /24</td><td>192.168.30.1</td></tr>
+                <tr><td>Chi nhánh</td><td>VLAN 40</td><td>192.168.40.0 /24</td><td>192.168.40.1</td></tr>
+                <tr><td class="text-slate-500 italic">Đường WAN</td><td>N/A</td><td>10.0.0.0 /30</td><td>R6: .1 | R5: .2</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Slide 13 -->
+    <div class="slide">
+        <h2 class="text-4xl font-bold mb-10 accent-border text-emerald-400">Các Lệnh Cấu Hình Cốt Lõi</h2>
+        <div class="grid grid-cols-2 gap-8 font-mono">
+            <div class="bg-black p-6 rounded-xl border border-slate-700">
+                <p class="text-slate-500 mb-2"># Routing L3</p>
+                <p class="text-emerald-400">Switch(config)# ip routing</p>
+                <p class="text-slate-500 mt-4 mb-2"># OSPF</p>
+                <p class="text-emerald-400">Router(config)# router ospf 1</p>
+                <p class="text-emerald-400">Router(config-router)# network 192.168.x.0 0.0.0.255 area 0</p>
+            </div>
+            <div class="bg-black p-6 rounded-xl border border-slate-700">
+                <p class="text-slate-500 mb-2"># DHCP Server</p>
+                <p class="text-emerald-400">ip dhcp pool TANG_1</p>
+                <p class="text-emerald-400">network 192.168.10.0 255.255.255.0</p>
+                <p class="text-emerald-400">default-router 192.168.10.1</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 14 -->
+    <div class="slide">
+        <h2 class="text-4xl font-bold mb-10 accent-border">Quản Lý Mạng Không Dây</h2>
+        <div class="grid grid-cols-3 gap-6">
+            <div class="p-6 bg-slate-900 rounded-2xl border border-slate-800">
+                <i class="fas fa-id-card text-emerald-400 text-3xl mb-4"></i>
+                <h3 class="font-bold mb-2">SSID Duy Nhất</h3>
+                <p class="text-sm text-slate-400">Đặt tên theo tầng (Tầng 1, Tầng 2...) giúp người dùng dễ nhận diện.</p>
+            </div>
+            <div class="p-6 bg-slate-900 rounded-2xl border border-slate-800">
+                <i class="fas fa-wave-square text-emerald-400 text-3xl mb-4"></i>
+                <h3 class="font-bold mb-2">Kênh Sóng</h3>
+                <p class="text-sm text-slate-400">Tối ưu 1, 6, 11 để không gây nhiễu chéo giữa các tầng trong tòa nhà.</p>
+            </div>
+            <div class="p-6 bg-slate-900 rounded-2xl border border-slate-800">
+                <i class="fas fa-key text-emerald-400 text-3xl mb-4"></i>
+                <h3 class="font-bold mb-2">Bảo Mật</h3>
+                <p class="text-sm text-slate-400">WPA2-AES đảm bảo dữ liệu thiết bị di động được mã hóa an toàn.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 15 -->
+    <div class="slide">
+        <h2 class="text-4xl font-bold mb-10 accent-border text-emerald-400">Giải Pháp Bảo Mật Hạ Tầng</h2>
+        <div class="grid grid-cols-2 gap-8">
+            <div class="p-6 bg-slate-900 rounded-xl">
+                <h3 class="font-bold text-xl mb-4 text-emerald-400"><i class="fas fa-shield-alt mr-2"></i>Port Security</h3>
+                <p class="text-slate-400">Chặn các thiết bị lạ cắm dây vào Switch doanh nghiệp thông qua việc giới hạn địa chỉ MAC.</p>
+            </div>
+            <div class="p-6 bg-slate-900 rounded-xl">
+                <h3 class="font-bold text-xl mb-4 text-emerald-400"><i class="fas fa-lock mr-2"></i>Quản Trị</h3>
+                <p class="text-slate-400">Mã hóa mật khẩu hệ thống (password encryption) và giới hạn quyền truy cập Console.</p>
+            </div>
+            <div class="p-6 bg-slate-900 rounded-xl">
+                <h3 class="font-bold text-xl mb-4 text-emerald-400"><i class="fas fa-sitemap mr-2"></i>Cô Lập VLAN</h3>
+                <p class="text-slate-400">Ngăn chặn tấn công LAN nội bộ (ARP poisoning) và kiểm soát luồng dữ liệu liên tầng.</p>
+            </div>
+            <div class="p-6 bg-slate-900 rounded-xl border border-emerald-500/20">
+                <p class="italic text-slate-400">"Hệ thống an toàn là hệ thống kết hợp giữa chính sách và kỹ thuật."</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 16 -->
+    <div class="slide">
+        <h2 class="text-4xl font-bold mb-10 accent-border">Xử Lý Sự Cố & Giám Sát</h2>
+        <div class="grid grid-cols-2 gap-8">
+            <div class="space-y-4">
+                <div class="p-4 bg-slate-900 rounded-lg">
+                    <h4 class="font-bold">Show IP Route</h4>
+                    <p class="text-sm text-slate-400">Kiểm tra bảng định tuyến OSPF để đảm bảo Router thấy chi nhánh.</p>
+                </div>
+                <div class="p-4 bg-slate-900 rounded-lg">
+                    <h4 class="font-bold">Traceroute</h4>
+                    <p class="text-sm text-slate-400">Theo dõi đường đi gói tin qua từng bước nhảy (hop) WAN.</p>
+                </div>
+            </div>
+            <div class="p-6 bg-black rounded-xl border border-slate-700 font-mono text-sm">
+                <p class="text-yellow-500">// Debug Command</p>
+                <p class="text-emerald-400">Router# show ip interface brief</p>
+                <p class="text-slate-400 mt-2">GigabitEthernet0/0/0  172.16.1.1  YES manual up up</p>
+                <p class="text-slate-400">Serial0/1/0         10.0.0.1    YES manual up up</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 17 -->
+    <div class="slide">
+        <h2 class="text-4xl font-bold mb-10 accent-border text-emerald-400">Demo 3: Kết Quả Kiểm Tra</h2>
+        <div class="grid grid-cols-2 gap-8">
+            <div class="space-y-6">
+                <div class="flex items-center gap-4 text-xl">
+                    <i class="fas fa-check-circle text-emerald-400"></i>
+                    <p>DHCP: PC nhận đúng dải IP theo VLAN.</p>
+                </div>
+                <div class="flex items-center gap-4 text-xl">
+                    <i class="fas fa-check-circle text-emerald-400"></i>
+                    <p>Connectivity: Ping 100% Trụ sở - Chi nhánh.</p>
+                </div>
+                <div class="flex items-center gap-4 text-xl">
+                    <i class="fas fa-check-circle text-emerald-400"></i>
+                    <p>Độ trễ (Latency): < 1ms nội bộ.</p>
+                </div>
+            </div>
+            <div class="bg-slate-900 p-4 rounded-xl border border-slate-800">
+                <p class="text-xs text-slate-500 mb-2">CMD Output:</p>
+                <p class="text-sm font-mono text-white">Pinging 192.168.40.10 with 32 bytes of data:</p>
+                <p class="text-sm font-mono text-emerald-400">Reply from 192.168.40.10: bytes=32 time=2ms TTL=126</p>
+                <p class="text-sm font-mono text-emerald-400">Reply from 192.168.40.10: bytes=32 time=3ms TTL=126</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 18 -->
+    <div class="slide">
+        <h2 class="text-4xl font-bold mb-10 accent-border">Tổng Kết & Hướng Phát Điển</h2>
+        <div class="grid grid-cols-2 gap-8">
+            <div class="p-6 bg-emerald-900/10 border border-emerald-500/20 rounded-2xl">
+                <h3 class="text-xl font-bold mb-4">Kết quả đạt được</h3>
+                <p class="text-slate-300">Hệ thống vận hành ổn định, cấu trúc phân lớp hiện đại, đáp ứng tốt nhu cầu làm việc đa chi nhánh của doanh nghiệp.</p>
+            </div>
+            <div class="p-6 bg-blue-900/10 border border-blue-500/20 rounded-2xl">
+                <h3 class="text-xl font-bold mb-4">Hướng tới (Next Steps)</h3>
+                <ul class="text-slate-300 list-disc list-inside space-y-2">
+                    <li>Triển khai Firewall ASA bảo mật cao.</li>
+                    <li>Cấu hình VPN Site-to-Site mã hóa.</li>
+                    <li>Nâng cấp hệ thống dự phòng Gateway.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 19 -->
+    <div class="slide">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="text-6xl font-extrabold mb-8 text-emerald-400">XIN CẢM ƠN!</h1>
+            <p class="text-2xl text-slate-400 mb-12">Nhóm chân thành cảm ơn Thầy Phạm Đằng Thương đã hướng dẫn.</p>
+            <div class="flex justify-center gap-12">
+                <div class="text-slate-500">
+                    <i class="fas fa-question-circle text-6xl mb-4"></i>
+                    <p class="font-bold text-white">Q&A Session</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Nav Controls -->
+    <div class="fixed bottom-8 right-8 flex gap-4 z-50">
+        <button class="nav-btn" onclick="prevSlide()"><i class="fas fa-chevron-left"></i></button>
+        <span id="slide-counter" class="bg-slate-800 px-4 py-2 rounded-lg font-bold border border-slate-700">1 / 19</span>
+        <button class="nav-btn" onclick="nextSlide()"><i class="fas fa-chevron-right"></i></button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const counter = document.getElementById('slide-counter');
+
+        function updateSlide() {
+            slides.forEach((s, i) => {
+                s.classList.toggle('active', i === currentSlide);
+            });
+            counter.innerText = `${currentSlide + 1} / ${slides.length}`;
+        }
+
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                updateSlide();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlide();
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+    </script>
+</body>
+</html>
